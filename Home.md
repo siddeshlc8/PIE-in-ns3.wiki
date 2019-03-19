@@ -11,7 +11,7 @@ timestamping based approach to calculate queuing delay in PIE and implement the 
 ns-3
 
 ## Week-1 Synopsis
-* Understanding PIE AQM Algorithm
+* [ Understanding PIE AQM Algorithm ](https://github.com/siddeshlc8/freebsd-pie-in-ns3/wiki/Week-1-Synopsis#pie-proportional-integral-controller-enhanced)
 * Understanding PIE Implementation in ns-3
 * Understanding PIE Implementation in FreeBSD
 * How PIE Implementation in FreeBSD is different from ns-3
