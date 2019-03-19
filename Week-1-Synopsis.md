@@ -1,1 +1,102 @@
-# Week-1 Synopsis
+# PIE (Proportional Integral controller Enhanced)
+## Introduction
+
+PIE (Proportional Integral controller Enhanced) that can effectively control the average queuing latency to a target value. Congestion detection, however, is based on the queuing latency instead of the queue length.
+
+Design Goals of PIE:
+* queuing latency, instead of queue length, is controlled.
+* PIE aims to attain high link utilization.
+* the scheme should be simple to implement and easily scalable in both hardware and software.
+* the scheme should ensure system stability for various network topologies and scale well across an arbitrary number of streams.
+
+## The Basic PIE Scheme
+PIE is comprised of three simple basic components: 
+1.  random dropping at enqueuing, 
+2.  periodic drop probability updates and 
+3.  latency calculation.
+
+              Random Drop
+                   /               --------------
+           -------/ -------------->  | | | | |   -------------->
+                 /|\                 | | | | |
+                  |                 --------------
+                  |                Queue Buffer    \
+                  |                         |       \
+                  |                         |Queue   \
+                  |                         |Length   \
+                  |                         |          \
+                  |                        \|/         \/
+                  |              -----------------     -------------------
+                  |              | Drop           |    |                  |
+                  ---------<-----| Probability    |<---| Latency          |
+                                 | Calculation    |    | Calculation      |
+                                 -----------------     -------------------
+                                   Figure 1: The PIE Structure
+
+## Random Dropping
+PIE randomly drops a packet upon its arrival to a queue according to
+a drop probability, PIE->drop_prob_, that is obtained from the
+drop-probability-calculation component. The random drop is triggered
+by a packet’s arrival before enqueuing into a queue.
+
+## Drop Probability Calculation
+
+The PIE algorithm periodically updates the drop probability based on
+the latency samples -- not only the current latency sample but also
+whether the latency is trending up or down.
+
+PIE adopts the PI controller for controlling latency. The algorithm also
+auto-adjusts the control parameters based on how heavy the congestion
+is, which is reflected in the current drop probability.
+
+When a congestion period ends, we might be left with a high drop
+probability with light packet arrivals. Hence, the PIE algorithm
+includes a mechanism by which the drop probability decays exponentially (rather than linearly) when the system is not congested. This would help the drop probability converge to 0 more
+quickly, while the PI controller ensures that it would eventually
+reach zero. The decay parameter of 2% gives us a time constant
+around 50 * T_UPDATE.
+
+* calculate drop probability PIE->drop_prob_, and autotune it as follows:
+
+       every T_UPDATE interval:
+
+       p = alpha * (current_qdelay - QDELAY_REF) + beta * (current_qdelay - PIE->qdelay_old_);
+       if (PIE->drop_prob_ < 0.000001) {
+           p /= 2048;
+       } else if (PIE->drop_prob_ < 0.00001) {
+           p /= 512;
+       } else if (PIE->drop_prob_ < 0.0001) {
+           p /= 128;
+       } else if (PIE->drop_prob_ < 0.001) {
+           p /= 32;
+       } else if (PIE->drop_prob_ < 0.01) {
+           p /= 8;
+       } else if (PIE->drop_prob_ < 0.1) {
+           p /= 2;
+       } else {
+           p = p;
+       }
+      PIE->drop_prob_ += p;
+
+
+* decay the drop probability exponentially:
+
+
+       if (current_qdelay == 0 && PIE->qdelay_old_ == 0) {
+           PIE->drop_prob_ = PIE->drop_prob_ * 0.98;
+        }
+
+The update interval, T_UPDATE, is defaulted to be 15 milliseconds.
+It MAY be reduced on high-speed links in order to provide smoother
+response. The target latency value, QDELAY_REF, SHOULD be set to 15
+milliseconds.
+
+## Latency Calculation
+
+The PIE algorithm uses latency to calculate drop probability in one
+of two ways:
+* It estimates the current queuing latency using Little’s law 
+
+         current_qdelay = current_queue_.byte_length()/dequeue_rate;
+
+* It may use other techniques for calculating queuing latency, e.g., time-stamp the packets at enqueue, and use the timestamps to calculate latency during dequeue.
