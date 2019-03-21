@@ -100,3 +100,13 @@ of two ways:
          current_qdelay = current_queue_.byte_length()/dequeue_rate;
 
 * It may use other techniques for calculating queuing latency, e.g., time-stamp the packets at enqueue, and use the timestamps to calculate latency during dequeue.
+
+# Implementation of PIE in NS-3
+
+_Note: This section only concerned with the queue delay/latency calculation. For more implementation details [click here](https://github.com/nsnam/ns-3-dev-git/blob/master/src/traffic-control/model/pie-queue-disc.cc)_
+
+# Implementation of PIE in FreeBSD
+
+_Note: This section only concerned with the queue delay/latency calculation. For more implementation details [click here](https://github.com/freebsd/freebsd/blob/master/sys/netpfil/ipfw/dn_aqm_pie.c)_
+
+# Difference Between NS-3 & FreeBSD PIE Implementation
