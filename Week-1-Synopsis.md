@@ -1,5 +1,5 @@
 # PIE (Proportional Integral controller Enhanced)
-## Introduction
+### Introduction
 
 PIE (Proportional Integral controller Enhanced) that can effectively control the average queuing latency to a target value. Congestion detection, however, is based on the queuing latency instead of the queue length.
 
@@ -9,7 +9,7 @@ Design Goals of PIE:
 * the scheme should be simple to implement and easily scalable in both hardware and software.
 * the scheme should ensure system stability for various network topologies and scale well across an arbitrary number of streams.
 
-## The Basic PIE Scheme
+### The Basic PIE Scheme
 PIE is comprised of three simple basic components: 
 1.  random dropping at enqueuing, 
 2.  periodic drop probability updates and 
@@ -33,13 +33,13 @@ PIE is comprised of three simple basic components:
                                  -----------------     -------------------
                                    Figure 1: The PIE Structure
 
-## Random Dropping
+### Random Dropping
 PIE randomly drops a packet upon its arrival to a queue according to
 a drop probability, PIE->drop_prob_, that is obtained from the
 drop-probability-calculation component. The random drop is triggered
 by a packet’s arrival before enqueuing into a queue.
 
-## Drop Probability Calculation
+### Drop Probability Calculation
 
 The PIE algorithm periodically updates the drop probability based on
 the latency samples -- not only the current latency sample but also
@@ -91,7 +91,7 @@ It MAY be reduced on high-speed links in order to provide smoother
 response. The target latency value, QDELAY_REF, SHOULD be set to 15
 milliseconds.
 
-## Latency Calculation
+### Latency Calculation
 
 The PIE algorithm uses latency to calculate drop probability in one
 of two ways:
