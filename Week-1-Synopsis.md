@@ -87,7 +87,7 @@ around 50 * T_UPDATE.
         }
 
 The update interval, T_UPDATE, is defaulted to be 15 milliseconds.
-It MAY be reduced on high-speed links in order to provide smoother
+It MAY be reduced on high-speed links in order to provide a smoother
 response. The target latency value, QDELAY_REF, SHOULD be set to 15
 milliseconds.
 
@@ -104,6 +104,21 @@ of two ways:
 # Implementation of PIE in NS-3
 
 _Note: This section only concerned with the queue delay/latency calculation. For more implementation details [click here](https://github.com/nsnam/ns-3-dev-git/blob/master/src/traffic-control/model/pie-queue-disc.cc)_
+
+* The NS-3 implementation uses the Little's Law to calculate the current queue delay or latency. [Click Here to see the code](https://github.com/nsnam/ns-3-dev-git/blob/master/src/traffic-control/model/pie-queue-disc.cc#L241)
+
+               current_qdelay = current_qlength/dequeue_rate
+* How dequeue_rate calculated?
+* dequeue_rate calculated using EWMA(Exponential Moving Weighted Average). [Click Here to see the code](https://github.com/nsnam/ns-3-dev-git/blob/master/src/traffic-control/model/pie-queue-disc.cc#L386)
+
+              dequeue_rate = old_dequeue_rate*(1-w) + current_dequeue_rate
+              w = 0.5 in RFC as well as in NS-3
+* How current_dequeue_rate obtained?
+* In NS-3, PIE only measures current_dequeue_rate when there is sufficient data in the buffer, i.e. when the queue length is over a certain threshold (DQ_THRESHOLD)
+* When the data dequeued ( dqCount) from the queue in PIE is greater than the DQ_THRESHOLD value PIE updates the current_dequeue_rate. [Click Here to see the code](https://github.com/nsnam/ns-3-dev-git/blob/master/src/traffic-control/model/pie-queue-disc.cc#L386)
+
+             current_dequeue_rate = dqCount / t
+             t = Time taken to dequeue dqCount amount of data
 
 # Implementation of PIE in FreeBSD
 
