@@ -27,7 +27,7 @@ http://ieeexplore.ieee.org/document/6602305/)
       dn_aqm_pie.c (Line 214)
       dn_aqm_pie.h
       dn_sched_fq_pie.c (Line 386)
-- NS-2 code of PIE(Link: https://github.com/nsnam/ns-3-dev-git/tree/master/src/traffic-control/model)
+- NS-3 code of PIE(Link: https://github.com/nsnam/ns-3-dev-git/tree/master/src/traffic-control/model)
       
       Two Files on the above folder(mentioned in link)
       pie-queue-disc.h
