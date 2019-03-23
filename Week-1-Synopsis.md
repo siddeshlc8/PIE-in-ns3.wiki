@@ -147,3 +147,9 @@ _Note: This section only concerned with the queue delay/latency calculation. For
 					
 
 # Difference Between NS-3 & FreeBSD PIE Implementation
+_Note: This section only concerned with the queue delay/latency calculation.
+* NS-3 uses only Little's law. FreeBSD has two options use of Little's Law and Timestamp
+* In NS-3 avg_dequeue_rate and in FreeBSD avg_dequeue_time used to calculate the current_queue-delay when Little's law is used.
+
+# Future Plan
+* To implement the timestamp method of calculating current_queue-delay in NS-3
