@@ -124,4 +124,26 @@ _Note: This section only concerned with the queue delay/latency calculation. For
 
 _Note: This section only concerned with the queue delay/latency calculation. For more implementation details [click here](https://github.com/freebsd/freebsd/blob/master/sys/netpfil/ipfw/dn_aqm_pie.c)_
 
+* FreeBSD uses both ways to calculate latency/current queue delay
+
+         1. Little’s law 
+         2. Timestamps to calculate latency during dequeue.
+
+* The FreeBSD's implementation of Little's Law is same as ns-3. [Click Here to see code](https://github.com/freebsd/freebsd/blob/master/sys/netpfil/ipfw/dn_aqm_pie.c#L425)
+
+* In FreeBSD dequeue_rate is not calculated instead avg_dequeue_time calculated using EWMA(Exponential Moving Weighted Average). [Click Here to see the code ](https://github.com/freebsd/freebsd/blob/master/sys/netpfil/ipfw/dn_aqm_pie.c#L446)
+
+              avg_dequeue_time = avg_dequeue_time*(1-w) + current_dequeue_time
+
+              weight(w) = PIE_DQ_THRESHOLD/2^6, but in freebsd w is scaled by 2^8. Thus, scaled weight(w) = DQ_THRESHOLD /2^8 
+
+* What is avg_dequeue_time?
+* The avg_dequeue_time is calculated when data dequeued (dq_Count) is greater than or equal to DQ_THRESHOLD and avg_dequeue_time is the time taken to dequeue dq_Count amount of data from queue and its unit is time per bit.
+
+* Now, How the curren_queue_delay calculated?
+* curren_queue_delay calculated as [Click Here to see the code ](https://github.com/freebsd/freebsd/blob/master/sys/netpfil/ipfw/dn_aqm_pie.c#L219)
+ 
+             curren_queue_delay = current_queue_length * avg_dequeue_time
+					
+
 # Difference Between NS-3 & FreeBSD PIE Implementation
