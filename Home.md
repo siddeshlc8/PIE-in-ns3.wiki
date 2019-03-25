@@ -16,8 +16,8 @@ timestamping based approach to calculate queuing delay in PIE and implement the 
 * [How PIE Implementation in FreeBSD is different from ns-3]( https://github.com/siddeshlc8/freebsd-pie-in-ns3/wiki/Week-1-Synopsis#difference-between-ns-3--freebsd-pie-implementation)
 
 ## Week-2 Synopsis
-* Implementation of TimeStamp method of delay calculation in ns-3
-* Testing the Implementation with departure rate calculation method
+* [ Implementation of TimeStamp method of delay calculation in ns-3. ](https://github.com/siddeshlc8/freebsd-pie-in-ns3/wiki/Week-2-Synopsis#implementation)
+* [ Testing the Implementation against departure rate calculation method. ](https://github.com/siddeshlc8/freebsd-pie-in-ns3/wiki/Week-2-Synopsis#testing)
 
 ## Recommended Reading
 - (RFC 8033) Proportional-Integral Controller Enhanced (PIE): A Lightweight Control
