@@ -10,7 +10,7 @@ The timestamp method tested against the departure rate calculation method.
 
 ## Test Case -1
 
-In this test case dumbell topology with 5 sender and receivers on both sides of dumble with 2 routers.
+In this test case dumbbell topology with 5 sender and receivers on both sides of dumble with 2 routers.
 
 ### Topology
 
