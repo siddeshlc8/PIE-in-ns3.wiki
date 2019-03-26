@@ -38,3 +38,7 @@ In this test case dumbell topology with 5 sender and receivers on both sides of 
 
 ![.](https://github.com/siddeshlc8/freebsd-pie-in-ns3/blob/master/results/Avg_Queue-1.png)
 
+### Result - Throghput 
+
+![.](https://github.com/siddeshlc8/freebsd-pie-in-ns3/blob/master/results/Throughput-1.png)
+
