@@ -14,31 +14,27 @@ In this test case dumbbell topology with 5 sender and receivers on both sides of
 
 ### Topology
 
-                    5Mbps, 0.00025ms                         5Mbps, 0.00025ms
-		      l0--------------|                    |---------------r0
-		                      |  5Mbps, 0.00075ms  |
+                    10Mbps, 5ms                           5Mbps, 0.00025ms
+		      l0--------------|                   |---------------r0
+		                      |  10Mbps, 50ms     |
 	                              r1------------------r2
-		    5Mbps, 0.0001ms   |  QueueLimit = 100  |  5Mbps, 0.0001ms
-		      l1--------------|                    |---------------r1
-		                      |                    |
-		   5Mbps, 0.00005ms   |                    |  5Mbps, 0.00005ms
-		      l2--------------|                    |---------------r2
-		                      |                    |
-		   5Mbps, 0.000025ms  |                    |   5Mbps, 0.000025ms
-		      l3--------------|                    |---------------r3
-		                      |                    |
-		   5Mbps, 0.000005ms  |                    |   5Mbps, 0.000005ms
-		      l4--------------|                    |---------------r4
+		    10Mbps, 5ms       |  QueueLimit = 500  
+		      l1--------------|                    
+		                      |                    
+		   10Mbps, 5ms        |                    
+		      l2--------------|                    
+		                      |                    
+		   10Mbps,05ms        |                    
+		      l3--------------|                   
+		                      |                    
+		   10Mbps, 05ms       |                   
+		      l4--------------|                    
 
 ### Result - Instantaneous Queue size of Router 1 (r1)
 
-![.](https://github.com/siddeshlc8/freebsd-pie-in-ns3/blob/master/results/Inst_Queue-1.png)
+![.](https://github.com/siddeshlc8/freebsd-pie-in-ns3/blob/master/results/Inst-Queue.png)
 
-### Result - Average Queue size of Router 1 (r1)
+### Result - Instantaneous Queue Delay of Router 1 (r1)
 
-![.](https://github.com/siddeshlc8/freebsd-pie-in-ns3/blob/master/results/Avg_Queue-1.png)
-
-### Result - Throghput 
-
-![.](https://github.com/siddeshlc8/freebsd-pie-in-ns3/blob/master/results/Throughput-1.png)
+![.](https://github.com/siddeshlc8/freebsd-pie-in-ns3/blob/master/results/Queue-Delay.png)
 
