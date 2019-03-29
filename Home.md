@@ -2,8 +2,8 @@
 
 ## About
 
-PIE calculates the queuing delay by using Little’s Law. Another alternative approach to
-calculate queuing delay in PIE is to use CoDel-like timestamping approach. RFC 8033
+PIE calculates the queuing delay by using [Little’s Law](https://en.wikipedia.org/wiki/Little%27s_law). Another alternative approach to
+calculate queuing delay in PIE is to use CoDel-like timestamping approach. [RFC 8033](https://tools.ietf.org/html/rfc8033)
 recommends any one of the above-mentioned approaches to calculating queuing delay in PIE.
 Currently, all the implementations of PIE (except in FreeBSD) use Little’s Law for calculating
 queueing delay. In these projects, the main aim is to understand how FreeBSD using
