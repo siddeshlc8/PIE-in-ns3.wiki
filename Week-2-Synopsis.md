@@ -32,9 +32,9 @@ In this test case dumbbell topology with 5 sender and receivers on both sides of
 
 ### Result - Instantaneous Queue size of Router 1 (r1)
 
-![.](https://github.com/siddeshlc8/freebsd-pie-in-ns3/blob/master/results/Inst-Queue-First.png)
+![.](https://github.com/siddeshlc8/PIE-in-ns3/blob/master/results/testcase-1/Inst-Queue-First.png)
 
 ### Result - Instantaneous Queue Delay of Router 1 (r1)
 
-![.](https://github.com/siddeshlc8/freebsd-pie-in-ns3/blob/master/results/Queue-Delay-First.png)
+![.](https://github.com/siddeshlc8/PIE-in-ns3/blob/master/results/testcase-1/Queue-Delay-First.png)
 
