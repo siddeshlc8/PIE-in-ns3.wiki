@@ -30,11 +30,29 @@ In this test case dumbbell topology with 5 sender and receivers on both sides of
 		   10Mbps, 05ms       |                   
 		      l4--------------|                    
 
-### Result - Instantaneous Queue size of Router 1 (r1)
+### 100sec Simulation
+#### Result - Instantaneous Queue size of Router 1 (r1)
 
-![.](https://github.com/siddeshlc8/PIE-in-ns3/blob/master/results/testcase-1/Inst-Queue-First.png)
+![.](https://github.com/siddeshlc8/PIE-in-ns3/blob/master/results/first-bulksend/100sec%20Simulation/Inst-Queue-First.png)
 
-### Result - Instantaneous Queue Delay of Router 1 (r1)
+#### Result - Instantaneous Queue Delay of Router 1 (r1)
 
-![.](https://github.com/siddeshlc8/PIE-in-ns3/blob/master/results/testcase-1/Queue-Delay-First.png)
+![.](https://github.com/siddeshlc8/PIE-in-ns3/blob/master/results/first-bulksend/100sec%20Simulation/Inst-Queue-First.png)
+
+#### Result - Throughput
+
+![.](https://github.com/siddeshlc8/PIE-in-ns3/blob/master/results/first-bulksend/100sec%20Simulation/Throughput-First.png)
+
+### 500sec Simulation
+#### Result - Instantaneous Queue size of Router 1 (r1)
+
+![.](https://github.com/siddeshlc8/PIE-in-ns3/blob/master/results/first-bulksend/500sec%20Simulation/Inst-Queue-First.png)
+
+#### Result - Instantaneous Queue Delay of Router 1 (r1)
+
+![.](https://github.com/siddeshlc8/PIE-in-ns3/blob/master/results/first-bulksend/500sec%20Simulation/Inst-Queue-First.png)
+
+#### Result - Throughput
+
+![.](https://github.com/siddeshlc8/PIE-in-ns3/blob/master/results/first-bulksend/500sec%20Simulation/Throughput-First.png)
 
